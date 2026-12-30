@@ -10,6 +10,10 @@ The same file holds the running time, your name for the credits and a contact ad
 
 On Vimeo, the video must allow embedding on `slackwater.tv` (or anywhere).
 
+## The address to share
+
+Share `slackwater.tv/watch`. It is the same page as `slackwater.tv`: `watch.html` is an exact copy of `index.html`, so copy it again after every change to `index.html`. Apps remember the preview of an address they have seen before; if the title or picture changes, a new address shows the new preview at once.
+
 ## Pictures
 
 | File | Shows | Size now | Best size |

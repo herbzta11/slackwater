@@ -108,7 +108,7 @@
       }, 3000);
     }
     button.addEventListener("click", function () {
-      var url = location.origin + "/";
+      var url = location.origin + "/watch"; // the same page, see README
       if (navigator.share) {
         navigator.share({ title: "Slack Water", text: "Slack Water, a drama thriller series.", url: url }).catch(function () {});
       } else if (navigator.clipboard) {
