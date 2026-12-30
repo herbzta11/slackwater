@@ -10,9 +10,9 @@ The same file holds the running time, your name for the credits and a contact ad
 
 On Vimeo, the video must allow embedding on `slackwater.tv` (or anywhere).
 
-## The address to share
+## Link previews
 
-Share `slackwater.tv/watch`. It is the same page as `slackwater.tv`: `watch.html` is an exact copy of `index.html`, so copy it again after every change to `index.html`. Apps remember the preview of an address they have seen before; if the title or picture changes, a new address shows the new preview at once.
+Apps store the preview of a link when somebody first shares it, and the site can't replace a stored one. After a change to the title or picture, refresh it in the app: Facebook, Instagram and Messenger with Meta's Sharing Debugger ("Scrape Again"), LinkedIn with its Post Inspector, Telegram by sending the link to @WebpageBot.
 
 ## Pictures
 
