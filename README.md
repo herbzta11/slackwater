@@ -1,0 +1,31 @@
+# Slack Water
+
+The promo site for the series, live at https://slackwater.tv. Plain files, no build step: Vercel publishes `main` as it is.
+
+## Put the film on the site
+
+Open `settings.js`, paste the Vimeo link between the quotes after `video:`, and commit to `main`. The amber light turns blue and "Episode one is coming soon" becomes "Watch episode one".
+
+The same file holds the running time, your name for the credits and a contact address.
+
+On Vimeo, the video must allow embedding on `slackwater.tv` (or anywhere).
+
+## Pictures
+
+| File | Shows | Size now | Best size |
+|---|---|---|---|
+| `img/cover.jpg` | The cover without its lettering; the site sets the title itself | 1920 × 1080 | 1920 × 1080 |
+| `img/bridge.jpg` | Bridge with stopped cars | enlarged preview | 1920 wide, ratio 2.1 |
+| `img/table.jpg` | June and the three plates | enlarged preview | 1920 × 1080 |
+| `img/one-seat.jpg` | Ruth, Danny and the empty seat | enlarged preview | 1920 wide, ratio 2.15 |
+| `img/share.jpg` | The cover with its title, shown when the link is shared | 1200 × 630 | 1200 × 630 |
+
+The sea under the title (upright screens) and at the end of the page is drawn live in `js/sea.js`. `img/sea-night.jpg` and `img/sea-dawn.jpg` are its stills for visitors who prefer less motion.
+
+## Look at it on your computer
+
+Run `npx serve` in this folder, or open `index.html` in a browser.
+
+## Licences
+
+The typefaces are Tenor Sans, Sofia Sans and Sofia Sans Extra Condensed, all under the SIL Open Font License (`fonts/OFL-*.txt`). The film, its pictures and its text belong to the series.
