@@ -158,8 +158,8 @@ h2 { font-size: clamp(2.1rem, 1.2rem + 3.9vw, 4.7rem); line-height: 1.07; text-w
 
 /* first light */
 .closing { position: relative; isolation: isolate; margin-top: var(--gap); min-height: 122vh; min-height: 122svh; padding: 52vh var(--edge) 2.4rem; padding-top: 52svh; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
-.closing .sea { -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
-.closing::before { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(2, 17, 22, 0.52) 38%, rgba(2, 15, 20, 0.7)); }
+.closing .sea { z-index: -2; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.closing::before { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(2, 17, 22, 0.36) 34%, rgba(2, 15, 20, 0.7) 60%); }
 .closing h2 { max-width: 17em; font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.4rem); line-height: 1.16; text-shadow: 0 0 2.4rem rgba(2, 20, 26, 0.8); }
 .closing .actions { margin-top: 2.8rem; justify-content: center; }
 .credits { margin-top: auto; padding-top: 5.5rem; }

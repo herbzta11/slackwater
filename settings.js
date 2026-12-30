@@ -8,7 +8,7 @@ window.SLACK_WATER = {
   length: "14 min 4 s",
 
   // Optional: your name, shown in the credits as "Created by ...".
-  creator: "",
+  creator: "Herbert Marchetti",
 
   // Optional: an e-mail address for press and festivals.
   contact: ""

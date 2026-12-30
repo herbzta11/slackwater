@@ -110,7 +110,7 @@
     button.addEventListener("click", function () {
       var url = location.origin + "/";
       if (navigator.share) {
-        navigator.share({ title: "Slack Water", text: "Slack Water, a thriller series.", url: url }).catch(function () {});
+        navigator.share({ title: "Slack Water", text: "Slack Water, a drama thriller series.", url: url }).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(url).then(
           function () { say("Link copied"); },
