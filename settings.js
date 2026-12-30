@@ -2,7 +2,7 @@
 window.SLACK_WATER = {
   // Paste the Vimeo link between the quotes, for example "https://vimeo.com/123456789".
   // As long as it is empty, the site says "Episode one is coming soon".
-  video: "",
+  video: "https://vimeo.com/1258840240",
 
   // Running time of the final cut.
   length: "14 min 4 s",
