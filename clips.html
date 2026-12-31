@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slack Water, all 60 clips</title>
+<meta name="description" content="Slack Water as an upright series: six episodes in 60 clips of about 90 seconds, one after another.">
+<meta name="theme-color" content="#04111c">
+<link rel="canonical" href="https://slackwater.tv/clips">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slack Water">
+<meta property="og:title" content="Slack Water, all 60 clips">
+<meta property="og:description" content="Six episodes in 60 upright clips of about 90 seconds.">
+<meta property="og:url" content="https://slackwater.tv/clips">
+<meta property="og:image" content="https://slackwater.tv/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clips.css">
+<script src="/js/clips.js" defer></script>
+</head>
+<body>
+<main class="room">
+  <button class="arrow" type="button" data-back aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8"/></svg></button>
+  <div class="stage" data-stage>
+    <video data-film playsinline preload="metadata" poster="/img/clips/cover.jpg"></video>
+    <button class="tap left" type="button" data-tap="-1" aria-label="Previous clip" tabindex="-1"></button>
+    <button class="tap right" type="button" data-tap="1" aria-label="Next clip" tabindex="-1"></button>
+    <div class="top">
+      <div class="bars" data-bars aria-hidden="true"></div>
+      <div class="line">
+        <p data-now aria-live="polite"></p>
+        <button type="button" data-pause>Pause</button>
+        <button type="button" data-sound>Mute</button>
+        <button type="button" data-open>All clips</button>
+      </div>
+    </div>
+    <div class="start" data-start>
+      <h1>Slack Water</h1>
+      <p>Nora wrote a program that stops one thief for one hour. Now it has stopped a whole country, and her mother is in it.</p>
+      <button class="play" type="button" data-play>
+        <span class="lamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.2 5.4v13.2L18.8 12z"/></svg></span>
+        <span><span data-play-label>Play all 60 clips</span><small>Six episodes, 92 minutes</small></span>
+      </button>
+      <p class="hint">Tap right for the next clip, left to go back. Hold to pause.</p>
+      <p class="more"><button type="button" data-open>All clips</button> <button type="button" data-trailer>Trailer</button> <a href="/">Home</a></p>
+    </div>
+    <p class="trouble" data-trouble hidden>This clip did not load. Tap right to go on, or reload the page.</p>
+  </div>
+  <button class="arrow" type="button" data-on aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 4 8 8-8 8"/></svg></button>
+</main>
+<dialog class="list" data-list aria-label="All clips">
+  <button class="close" type="button" data-close>Close</button>
+  <div data-episodes></div>
+</dialog>
+</body>
+</html>
