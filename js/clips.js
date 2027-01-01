@@ -2,7 +2,8 @@
    Swipe up (or wheel, arrow keys) for the next clip, tap to pause, tap twice to
    like, hold to look at the bare picture. Three players take turns, so that the
    next clip is ready before the finger leaves the glass.
-   Films: video/01.mp4 to 60.mp4 and video/trailer.mp4. Pictures: img/first
+   Films: video/01.mp4 to 60.mp4 and video/trailer.mp4; video/loops has the
+   first seconds of each, small and silent, for the first screen. Pictures: img/first
    (first picture of each clip), img/clips (for the list), img/people. */
 (function () {
   "use strict";
@@ -158,7 +159,7 @@
     v.preload = "auto";
     v.tabIndex = -1;
     v.clip = -1;
-    v.addEventListener("playing", function () { if (v.clip === now) waiting(false); });
+    v.addEventListener("playing", function () { if (v.clip === now) { waiting(false); setTimeout(dropIntro, 400); } });
     v.addEventListener("waiting", function () { if (v.clip === now) waiting(true); });
     v.addEventListener("timeupdate", function () {
       if (v.currentTime > 0) v.classList.add("on");
@@ -170,6 +171,27 @@
     v.addEventListener("play", function () { if (v.clip === now && mode === "pause") setMode("play"); });
     feed.appendChild(v);
     return v;
+  }
+
+  /* the first screen: the first seconds of the clip, small and silent */
+  var intro = null;
+  function showIntro(k) {
+    intro = make("video", "intro");
+    intro.muted = intro.loop = intro.playsInline = true;
+    intro.setAttribute("muted", "");
+    intro.setAttribute("playsinline", "");
+    intro.tabIndex = -1;
+    intro.src = FILMS + "loops/" + file(k) + ".mp4";
+    intro.addEventListener("playing", function () { if (intro) intro.classList.add("on"); });
+    reels[k].insertBefore(intro, reels[k].lastChild);
+    var p = intro.play();
+    if (p && p.catch) p.catch(nothing);
+  }
+  function dropIntro() {
+    if (!intro || mode === "cover") return;
+    intro.pause();
+    intro.remove();
+    intro = null;
   }
 
   function holder(k) { for (var i = 0; i < 3; i++) if (players[i].clip === k) return players[i]; return null; }
@@ -185,11 +207,11 @@
     v.classList.remove("on");
     v.pause();
     v.clip = k;
-    v.loop = false;
     v.style.setProperty("--i", k);
+    v.preload = mode === "cover" ? "metadata" : "auto"; // the whole film only for people who press play
     v.src = FILMS + file(k) + ".mp4";
     v.load();
-    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(function () { if (v.clip === k) v.classList.add("on"); });
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(function () { if (v.clip === k && mode !== "cover") v.classList.add("on"); });
     return v;
   }
 
@@ -210,7 +232,8 @@
     var v = holder(now) || fetchClip(now), clip = now;
     setMode("play");
     $("trouble").hidden = true;
-    v.loop = false;
+    v.preload = "auto";
+    if (v.readyState > 1) v.classList.add("on");
     v.muted = !loud || !tapped;
     $("hear").hidden = !(loud && v.muted);
     var p = v.play();
@@ -341,7 +364,7 @@
     if (!d) return;
     $("bar").setAttribute("aria-valuenow", Math.round(v.currentTime / d * 100));
     $("bar").setAttribute("aria-valuetext", clock(v.currentTime) + " of " + clock(d));
-    if (now < LAST && !holder(now + 1) && aim === now && v.currentTime > (thrifty ? d - 20 : 1.2)) fetchClip(now + 1);
+    if (now < LAST && mode !== "cover" && !holder(now + 1) && aim === now && v.currentTime > (thrifty ? d - 20 : 1.2)) fetchClip(now + 1);
     if (now && mode === "play" && v.currentTime / d > 0.8 && seen.indexOf(now) < 0) { seen.push(now); write("seen", JSON.stringify(seen)); }
   }
 
@@ -371,14 +394,14 @@
   (function run(t) {
     requestAnimationFrame(run);
     var v = holder(now);
-    if (!v || v.readyState < 2) return;
-    if (v.duration && !pulling && mode !== "cover") fill(Math.min(1, v.currentTime / v.duration));
-    if (wide.matches && pen && t - lit > 90 && v.classList.contains("on")) {
-      lit = t;
-      pen.globalAlpha = lamp === -1 ? 1 : 0.14;
-      lamp = now;
-      try { pen.drawImage(v, 0, 0, 12, 12); } catch (e) { nothing(); }
-    }
+    if (v && v.duration && !pulling && mode !== "cover") fill(Math.min(1, v.currentTime / v.duration));
+    if (!wide.matches || !pen || t - lit < 90 || !reels[now]) return;
+    var shown = v && v.readyState > 1 && v.classList.contains("on") ? v : intro && intro.readyState > 1 ? intro : reels[now].firstChild;
+    if (shown.tagName === "IMG" && !(shown.complete && shown.naturalWidth)) return;
+    lit = t;
+    pen.globalAlpha = lamp < 0 ? 1 : 0.14;
+    lamp = now;
+    try { pen.drawImage(shown, 0, 0, 12, 12); } catch (e) { nothing(); }
   })(0);
 
   /* ------------------------------------------------ fingers on the film */
@@ -661,6 +684,7 @@
     if (!b) return;
     again = false;
     list.close();
+    feed.focus({ preventScroll: true }); // so that the space bar pauses the film again
     var k = +b.getAttribute("data-clip");
     if (k === now && mode !== "cover" && mode !== "end") { resume(); return; }
     begin(k);
@@ -678,11 +702,5 @@
   $("cover").querySelector("[data-trailer]").hidden = first === 0;
   window.addEventListener("hashchange", function () { var k = place(); if (k >= 0 && k !== now) { if (mode === "cover") begin(k); else go(k, true); } });
 
-  if (!still.matches && !thrifty) { // the film already runs behind the first screen, without sound
-    var v = holder(first);
-    v.muted = true;
-    v.loop = true;
-    var p = v.play();
-    if (p && p.catch) p.catch(nothing);
-  }
+  if (!still.matches && !thrifty) showIntro(first); // the film already moves behind the title
 })();

@@ -42,12 +42,13 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 
 /* the feed */
 .light { display: none; }
-.feed { position: fixed; z-index: 1; inset: 0 0 auto; height: var(--h); overflow: hidden scroll; overflow-anchor: none; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; touch-action: pan-y; cursor: pointer; outline: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.feed { position: fixed; z-index: 1; inset: 0 0 auto; height: var(--h); overflow-x: hidden; overflow-y: scroll; overflow-anchor: none; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; touch-action: pan-y; cursor: pointer; outline: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .feed::-webkit-scrollbar { display: none; }
 .reel { position: relative; height: var(--h); scroll-snap-align: start; scroll-snap-stop: always; }
-.still, .feed video { position: absolute; left: var(--side); width: var(--w); height: var(--tall); object-fit: cover; }
+.still, .intro, .feed video { position: absolute; left: var(--side); width: var(--w); height: var(--tall); object-fit: cover; }
 .still { top: var(--up); background: var(--deep); }
 .feed video { --i: -2; top: calc(var(--i) * var(--h) + var(--up)); z-index: 1; opacity: 0; pointer-events: none; }
+.feed .intro { top: var(--up); }
 .feed video.on { opacity: 1; }
 
 /* what a clip says about itself, moves with the clip */
@@ -139,12 +140,13 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 @keyframes hint { 0%, 100% { transform: translateY(7px); } 50% { transform: translateY(-9px); } }
 .trouble { position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(300px, 84vw); padding: 22px; border-radius: 18px; background: rgba(4, 17, 28, 0.92); text-align: center; }
 .trouble button { margin-top: 14px; }
+body:has(.trouble:not([hidden])) .middle { display: none; }
 .toast { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--safe) + 92px); transform: translateX(-50%); max-width: 88vw; padding: 11px 19px; border-radius: 22px; background: var(--foam); color: var(--night); font-weight: 600; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.45); overflow-wrap: anywhere; }
 .love { position: fixed; z-index: 5; width: 118px; height: 118px; margin: -59px 0 0 -59px; color: var(--heart); fill: var(--heart); stroke: none; pointer-events: none; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)); animation: love 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) forwards; }
 @keyframes love { 0% { transform: rotate(var(--r)) scale(0); } 30% { transform: rotate(var(--r)) scale(1.12); } 45%, 70% { transform: rotate(var(--r)) scale(1); opacity: 1; } 100% { transform: rotate(var(--r)) translateY(-90px) scale(1.25); opacity: 0; } }
 
 /* all episodes, like the page of a profile */
-.sheet { width: 100vw; max-width: none; height: 90vh; max-height: none; margin: auto 0 0; padding: 0 0 calc(var(--safe) + 28px); border: 0; border-radius: 20px 20px 0 0; background: #071926; color: var(--foam); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.sheet { width: 100vw; max-width: none; height: 90vh; max-height: none; margin: auto 0 0; padding: 0 0 calc(var(--safe) + 28px); border: 0; border-radius: 20px 20px 0 0; background: #071926; color: var(--foam); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 @supports (height: 1dvh) { .sheet { height: 90dvh; } }
 .sheet::-webkit-scrollbar { display: none; }
 .sheet::backdrop { background: rgba(2, 8, 14, 0.62); }
@@ -193,6 +195,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
   .still, .feed video { border-radius: 0 0 16px 16px; }
   .reel::after { display: none; }
   .words { bottom: calc(var(--safe) + 22px); }
+  .calm .words { opacity: 1; }
 }
 
 /* computers, tablets and phones on their side: the film in the middle, words on
