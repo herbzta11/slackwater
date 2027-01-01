@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /reels/
+Disallow: /video/
 
 Sitemap: https://slackwater.tv/sitemap.xml

@@ -12,7 +12,7 @@ On Vimeo, the video must allow embedding on `slackwater.tv` (or anywhere).
 
 ## The 60 clips
 
-`clips.html` (https://slackwater.tv/clips) plays the upright series like a story. The videos are `video/01.mp4` to `video/60.mp4` and `video/trailer.mp4`, the stills are in `img/clips/`, the code is `js/clips.js` and `css/clips.css`. A link can open one clip: `/clips#12`, or `/clips#trailer`. The home page links to it with "Watch all 60 clips".
+`clips.html` (https://slackwater.tv/clips) plays the upright series as a feed of reels: swipe up for the next clip, tap to pause, tap twice to like, hold to see the bare picture. Likes stay on the visitor's own device and nobody counts them. The videos are `video/01.mp4` to `video/60.mp4` and `video/trailer.mp4`, the first picture of each clip is in `img/first/`, the stills for the list are in `img/clips/`, the round portraits in `img/people/`. The code is `js/clips.js` (the line under each clip is in the list `LINES`) and `css/clips.css`. A link can open one clip: `/clips#12`, or `/clips#trailer`. The home page links to it with "Watch all 60 clips".
 
 ## Link previews
 
