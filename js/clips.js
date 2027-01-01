@@ -117,6 +117,7 @@
   var loud = true;       // does the visitor want sound
   var tapped = false;    // browsers allow sound only after a tap or key
   var pulling = false;   // the finger is on the bar
+  var touching = false;  // the finger is on the film
   var likes = readList("likes"), seen = readList("seen");
 
   /* ------------------------------------------------------------ the feed */
@@ -142,6 +143,14 @@
 
   function tall() { return reels[0].getBoundingClientRect().height || window.innerHeight; }
 
+  /* Safari can open the feed at its top, or move it when the page changes size:
+     put it back to the clip that should be on the screen */
+  function settle() {
+    if (now < 0 || aim !== now || touching) return;
+    if (Math.abs(feed.scrollTop - now * tall()) > 2) feed.scrollTop = now * tall();
+  }
+  function settleSoon() { [0, 60, 250, 600, 1200].forEach(function (t) { setTimeout(settle, t); }); }
+
   function pictures(k) { // first pictures, a little ahead
     for (var i = Math.max(0, k - 1); i <= Math.min(LAST, k + 2); i++) {
       var img = reels[i].firstChild;
@@ -166,7 +175,7 @@
       if (v.clip === now) passed(v);
     });
     v.addEventListener("ended", function () { if (v.clip === now && mode === "play") done(); });
-    v.addEventListener("error", function () { if (v.clip === now && v.getAttribute("src")) { waiting(false); $("trouble").hidden = false; } });
+    v.addEventListener("error", function () { if (v.clip === now && mode !== "cover") { waiting(false); $("trouble").hidden = false; } });
     v.addEventListener("pause", function () { if (v.clip === now && mode === "play" && !v.ended && !list.open && !pulling) setMode("pause"); });
     v.addEventListener("play", function () { if (v.clip === now && mode === "pause") setMode("play"); });
     feed.appendChild(v);
@@ -233,6 +242,7 @@
     setMode("play");
     $("trouble").hidden = true;
     v.preload = "auto";
+    if (v.error) v.load();
     if (v.readyState > 1) v.classList.add("on");
     v.muted = !loud || !tapped;
     $("hear").hidden = !(loud && v.muted);
@@ -309,6 +319,8 @@
     var v = holder(k) || fetchClip(k);
     if (v.readyState) v.currentTime = 0;
     start();
+    settle();
+    setTimeout(settle, 120);
     if (finger.matches && !read("swiped")) setTimeout(hint, 5000);
   }
 
@@ -332,6 +344,7 @@
     asked = true;
     requestAnimationFrame(function () {
       asked = false;
+      if (mode === "cover") return;
       var at = feed.scrollTop / tall(), k = Math.round(at);
       if (k !== now && Math.abs(at - k) < 0.36 && k >= 0 && k <= LAST) {
         if (finger.matches) write("swiped", 1);
@@ -339,7 +352,14 @@
       }
     });
   }, { passive: true });
-  window.addEventListener("resize", function () { feed.scrollTop = now * tall(); });
+  feed.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (n) {
+    feed.addEventListener(n, function (e) { touching = e.touches.length > 0; }, { passive: true });
+  });
+  window.addEventListener("resize", settleSoon);
+  window.addEventListener("load", settleSoon);
+  window.addEventListener("pageshow", settleSoon);
+  if (window.ResizeObserver) new ResizeObserver(settle).observe(reels[0]);
 
   /* -------------------------------------------------- words and pictures */
   function label() {
@@ -395,6 +415,7 @@
     requestAnimationFrame(run);
     var v = holder(now);
     if (v && v.duration && !pulling && mode !== "cover") fill(Math.min(1, v.currentTime / v.duration));
+    if (mode === "cover") settle();
     if (!wide.matches || !pen || t - lit < 90 || !reels[now]) return;
     var shown = v && v.readyState > 1 && v.classList.contains("on") ? v : intro && intro.readyState > 1 ? intro : reels[now].firstChild;
     if (shown.tagName === "IMG" && !(shown.complete && shown.naturalWidth)) return;
@@ -696,7 +717,8 @@
   var first = place();
   if (first < 0) { first = +read("clip") || 1; if (first < 1 || first > LAST) first = 1; }
   arrive(first);
-  feed.scrollTop = first * tall();
+  settleSoon();
+  settle();
   say(first === 1 ? "Play with sound" : first ? "Play clip " + first + " with sound" : "Play the trailer with sound");
   $("cover").querySelector("[data-first]").hidden = first === 1;
   $("cover").querySelector("[data-trailer]").hidden = first === 0;
